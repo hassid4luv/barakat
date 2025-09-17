@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Sign up — Tasty Bee</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="load.js" defer></script>
+  <script src="signup.js" defer></script>
+</head>
+<body>
+  <div id="navbar"></div>
+
+  <main class="container form-container">
+    <h2>Create an account</h2>
+    <form id="signupForm">
+      <label>Full name <input id="sName" type="text" required></label>
+      <label>Email <input id="sEmail" type="email" required></label>
+      <label>Password <input id="sPassword" type="password" required></label>
+      <button class="btn" type="submit">Sign up</button>
+      <p id="signupMsg" class="help" aria-live="polite"></p>
+    </form>
+  </main>
+
+  <div id="footer"></div>
+</body>
+</html>

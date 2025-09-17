@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Student Dashboard — Tasty Bee</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="load.js" defer></script>
+  <script src="student.js" defer></script>
+</head>
+<body>
+  <div id="navbar"></div>
+
+  <main class="container dashboard">
+    <div class="dashboard-header">
+      <h2>Welcome, <span id="studentName"></span></h2>
+      <div>
+        <button id="studentLogout" class="btn danger">Logout</button>
+      </div>
+    </div>
+
+    <section>
+      <h3>Your Registered Courses</h3>
+      <table id="studentCourses" class="simple-table">
+        <thead><tr><th>Course</th><th>Applied On</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section class="profile">
+      <h3>Your Profile</h3>
+      <p><strong>Name:</strong> <span id="profileName"></span></p>
+      <p><strong>Email:</strong> <span id="profileEmail"></span></p>
+
+      <h4>Update password</h4>
+      <form id="passwordForm">
+        <label>New password <input id="newPassword" type="password" required></label>
+        <button class="btn" type="submit">Update</button>
+        <p id="passwordMsg" class="help" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <div id="footer"></div>
+</body>
+</html>

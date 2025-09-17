@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Apply — Tasty Bee</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="load.js" defer></script>
+</head>
+<body>
+  <div id="navbar"></div>
+
+  <main class="container form-container">
+    <h2>Apply to Tasty Bee</h2>
+    <form id="applicationForm">
+      <label>Full name
+        <input id="appName" type="text" required>
+      </label>
+
+      <label>Email
+        <input id="appEmail" type="email" required>
+      </label>
+
+      <label>Course
+        <select id="appCourse" required>
+          <option value="">-- Select course --</option>
+          <option value="Cake Baking & Decoration">Cake Baking & Decoration</option>
+          <option value="Pastry Arts">Pastry Arts</option>
+          <option value="Culinary & Catering">Culinary & Catering</option>
+        </select>
+      </label>
+
+      <button class="btn" type="submit">Submit Application</button>
+      <p id="appMessage" class="help" aria-live="polite"></p>
+    </form>
+  </main>
+
+  <div id="footer"></div>
+
+  <script>
+    // Application handling
+    document.addEventListener('DOMContentLoaded', () => {
+      const form = document.getElementById('applicationForm');
+      form.addEventListener('submit', e => {
+        e.preventDefault();
+        const name = document.getElementById('appName').value.trim();
+        const email = document.getElementById('appEmail').value.trim().toLowerCase();
+        const course = document.getElementById('appCourse').value;
+        if (!name || !email || !course) { alert('Please complete all fields.'); return; }
+        const applications = JSON.parse(localStorage.getItem('applications') || '[]');
+        const entry = { name, email, course, date: new Date().toISOString().split('T')[0] };
+        applications.push(entry);
+        localStorage.setItem('applications', JSON.stringify(applications));
+        document.getElementById('appMessage').textContent = 'Application submitted — thank you!';
+        form.reset();
+      });
+    });
+  </script>
+</body>
+</html>

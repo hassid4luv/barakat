@@ -1,0 +1,84 @@
+<!-- Admin Dashboard -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Admin Dashboard — Tasty Bee</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- JSZip for zip export -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script src="load.js" defer></script>
+  <script src="admin.js" defer></script>
+</head>
+<body>
+  <div id="navbar"></div>
+
+  <main class="container admin">
+    <div class="dashboard-header">
+      <h2>Admin Dashboard</h2>
+      <div>
+        <button class="btn" onclick="exportAllData()">Export All (ZIP)</button>
+        <button class="btn danger" onclick="logout()">Logout</button>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="openTab(event,'applicationsTab')">Applications</button>
+      <button class="tab-btn" onclick="openTab(event,'messagesTab')">Messages</button>
+      <button class="tab-btn" onclick="openTab(event,'usersTab')">Users</button>
+    </div>
+
+    <div id="applicationsTab" class="tab-content active">
+      <div class="filter">
+        <label>From <input id="appFromDate" type="date"></label>
+        <label>To <input id="appToDate" type="date"></label>
+        <button class="btn" onclick="filterApplications()">Filter</button>
+        <button class="btn secondary" onclick="resetApplications()">Reset</button>
+      </div>
+
+      <table id="applicationsTable" class="data-table">
+        <thead><tr><th>Name</th><th>Email</th><th>Course</th><th>Date</th><th>Actions</th></tr></thead>
+        <tbody></tbody>
+      </table>
+
+      <div class="actions">
+        <button class="btn danger" onclick="clearApplications()">Clear Applications</button>
+        <button class="btn" onclick="exportCSV('applications')">Export CSV</button>
+      </div>
+    </div>
+
+    <div id="messagesTab" class="tab-content">
+      <div class="filter">
+        <label>From <input id="msgFromDate" type="date"></label>
+        <label>To <input id="msgToDate" type="date"></label>
+        <button class="btn" onclick="filterMessages()">Filter</button>
+        <button class="btn secondary" onclick="resetMessages()">Reset</button>
+      </div>
+
+      <table id="messagesTable" class="data-table">
+        <thead><tr><th>Name</th><th>Email</th><th>Message</th><th>Date</th><th>Actions</th></tr></thead>
+        <tbody></tbody>
+      </table>
+
+      <div class="actions">
+        <button class="btn danger" onclick="clearMessages()">Clear Messages</button>
+        <button class="btn" onclick="exportCSV('contacts')">Export CSV</button>
+      </div>
+    </div>
+
+    <div id="usersTab" class="tab-content">
+      <table id="usersTable" class="data-table">
+        <thead><tr><th>Name</th><th>Email</th><th>Actions</th></tr></thead>
+        <tbody></tbody>
+      </table>
+
+      <div class="actions">
+        <button class="btn danger" onclick="clearUsers()">Clear Users</button>
+        <button class="btn" onclick="exportCSV('users')">Export CSV</button>
+      </div>
+    </div>
+  </main>
+
+  <div id="footer"></div>
+</body>
+</html>

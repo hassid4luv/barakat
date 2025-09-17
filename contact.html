@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Contact — Tasty Bee</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="load.js" defer></script>
+</head>
+<body>
+  <div id="navbar"></div>
+
+  <main class="container form-container">
+    <h2>Contact Us</h2>
+    <form id="contactForm">
+      <label>Your name
+        <input id="cName" type="text" required>
+      </label>
+      <label>Your email
+        <input id="cEmail" type="email" required>
+      </label>
+      <label>Message
+        <textarea id="cMessage" rows="5" required></textarea>
+      </label>
+      <button class="btn" type="submit">Send Message</button>
+      <p id="contactFeedback" class="help" aria-live="polite"></p>
+    </form>
+  </main>
+
+  <div id="footer"></div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const form = document.getElementById('contactForm');
+      form.addEventListener('submit', e => {
+        e.preventDefault();
+        const name = document.getElementById('cName').value.trim();
+        const email = document.getElementById('cEmail').value.trim().toLowerCase();
+        const message = document.getElementById('cMessage').value.trim();
+        if (!name || !email || !message) { alert('Please fill all fields.'); return; }
+        const contacts = JSON.parse(localStorage.getItem('contacts') || '[]');
+        contacts.push({ name, email, message, date: new Date().toISOString().split('T')[0] });
+        localStorage.setItem('contacts', JSON.stringify(contacts));
+        document.getElementById('contactFeedback').textContent = 'Message sent — thanks!';
+        form.reset();
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+/* Stylesheet with responsive design */
+/* ---------- Reset & Base ---------- */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; color:#2b2b2b;background:#fff8f0;line-height:1.5}
+.container{max-width:1100px;margin:0 auto;padding:1rem}
+a{color:inherit}
+
+/* ---------- Navbar ---------- */
+.navbar{background:#fffaf5;border-bottom:1px solid rgba(0,0,0,0.04);position:sticky;top:0;z-index:999}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;padding:.8rem 0}
+.brand-wrap{display:flex;align-items:center;gap:.75rem;text-decoration:none}
+.logo{height:46px;border-radius:6px}
+.brand{font-weight:700;color:#c56a18}
+.menu-toggle{display:none;background:transparent;border:0;font-size:20px;cursor:pointer}
+.nav-links{display:flex;gap:.5rem;align-items:center;list-style:none}
+.nav-links a{padding:.45rem .7rem;border-radius:8px;text-decoration:none;color:#3a2b27;font-weight:600}
+.nav-links a.btn{background:#d97706;color:#fff}
+
+/* ---------- Hero ---------- */
+.hero{height:72vh;background-image:url('assets/hero.png');background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center;position:relative}
+.hero-overlay{background:linear-gradient(180deg, rgba(0,0,0,0.45), rgba(0,0,0,0.35));padding:2rem;border-radius:12px;text-align:center;color:#fff;max-width:1000px}
+.hero h1{font-size:2rem;margin-bottom:.5rem;color:#fff}
+.hero .accent{color:#ffd771}
+.lead{font-size:1rem;color:rgba(228, 145, 20, 0.95)}
+.hero-actions{margin-top:1rem;display:flex;gap:.75rem;justify-content:center}
+
+/* ---------- Buttons ---------- */
+.btn{display:inline-block;background:#d97706;color:#fff;padding:.6rem 1rem;border-radius:10px;border:0;cursor:pointer;font-weight:700;text-decoration:none}
+.btn:hover{opacity:.95}
+.btn.secondary{background:#fff;color:#d97706;border:1px solid #f3e6d6}
+.btn.danger{background:#dc2626}
+.small{padding:.35rem .6rem;font-size:.9rem}
+
+/* ---------- Sections & Cards ---------- */
+.section{padding:2rem 0}
+.card{background:#fff;padding:1rem;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,0.04);overflow:hidden}
+.course-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+.course-card img{width:100%;height:160px;object-fit:cover;border-radius:8px}
+.card-body{padding:.8rem}
+
+/* ---------- About Grid ---------- */
+.about-home{padding:2.5rem 0;background:#fff}
+.about-grid{display:grid;grid-template-columns:1fr 420px;gap:1.5rem;align-items:center}
+.about-image img{width:100%;border-radius:12px;object-fit:cover;height:260px}
+
+/* ---------- Reviews ---------- */
+.reviews{padding:2rem 0;background:#fffaf6}
+.review-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
+.review p{font-style:italic}
+
+/* ---------- Explore ---------- */
+.explore{padding:2rem 0;background:#fff}
+.explore-buttons{display:flex;gap:1rem;justify-content:center}
+
+/* ---------- Page / Team / Instructors / Gallery ---------- */
+.page{padding:2rem 0}
+.instructor-grid,.gallery-grid,.team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
+.team-card img,.card img{width:100%;border-radius:10px;object-fit:cover}
+
+/* ---------- Video ---------- */
+.video-wrapper{max-width:900px;margin:1rem auto;border-radius:12px;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,0.08)}
+.video-wrapper video{width:100%;height:auto;display:block}
+
+/* ---------- Forms ---------- */
+.form-container{background:#fff;padding:1.2rem;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,0.04);margin:1.2rem 0}
+.form-container form label{display:block;margin:0.6rem 0}
+input,select,textarea{width:100%;padding:.6rem;border-radius:8px;border:1px solid #eee}
+
+/* ---------- Tables ---------- */
+.data-table{width:100%;border-collapse:collapse;margin-top:.8rem}
+.data-table th,.data-table td{border:1px solid #eee;padding:.6rem;text-align:left;font-size:.95rem}
+.simple-table th,.simple-table td{padding:.5rem;border:1px solid #eee}
+
+/* ---------- Admin Tabs / Filters ---------- */
+.tabs{display:flex;gap:.5rem;margin:1rem 0;flex-wrap:wrap}
+.tab-btn{padding:.5rem 1rem;border-radius:8px;border:0;background:#f5e1d3;color:#6b4b3f;cursor:pointer}
+.tab-btn.active{background:#d97706;color:#fff}
+.filter{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin-bottom:.75rem}
+
+/* ---------- Dashboard / Profile ---------- */
+.dashboard{background:#fff8f0;padding:1rem;border-radius:12px;margin:1rem 0}
+
+/* ---------- Footer ---------- */
+.footer{background:#eca053;border-top:1px solid rgba(0,0,0,0.04);padding:1rem 0;margin-top:2rem}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+
+/* ---------- Helpers ---------- */
+.container{padding:1rem}
+.muted{color:#6b4b3f}
+.help{color:green;margin-top:.5rem;font-weight:600}
+.small{font-size:.9rem;color:#6b4b3f}
+
+/* ---------- Responsive ---------- */
+@media (max-width:980px){
+  .about-grid{grid-template-columns:1fr}
+  .nav-links{display:none;position:absolute;right:12px;top:70px;background:#fffaf5;padding:10px;border-radius:8px;box-shadow:0 8px 20px rgba(0,0,0,.06);flex-direction:column}
+  .nav-links.show{display:flex}
+  .menu-toggle{display:block}
+  .hero{height:55vh}
+
+
+
+}
+@media (min-width:981px){
+  .nav-links{display:flex}
+}
